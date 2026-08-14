@@ -1,23 +1,28 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
-from flask_mysqldb import MySQL
 from werkzeug.security import generate_password_hash, check_password_hash
+import psycopg2
+import psycopg2.extras
 import config
 
-app = Flask(__name__)
 
-app.config["MYSQL_HOST"] = config.MYSQL_HOST
-app.config["MYSQL_USER"] = config.MYSQL_USER
-app.config["MYSQL_PASSWORD"] = config.MYSQL_PASSWORD
-app.config["MYSQL_DB"] = config.MYSQL_DB
+app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 
-mysql = MySQL(app)
 
+# CONEXIÓN CON POSTGRESQL / SUPABASE
+
+def get_db_connection():
+    return psycopg2.connect(config.DATABASE_URL)
+
+
+# INICIO
 
 @app.route("/")
 def inicio():
     return render_template("index.html")
 
+
+# REGISTRO
 
 @app.route("/registro", methods=["GET", "POST"])
 def registro():
@@ -30,11 +35,12 @@ def registro():
 
         password_encriptada = generate_password_hash(password)
 
-        cursor = mysql.connection.cursor()
+        conn = get_db_connection()
+        cursor = conn.cursor()
 
         # Verificar si el correo ya existe
         cursor.execute(
-            "SELECT id FROM usuarios WHERE correo=%s",
+            "SELECT id FROM usuarios WHERE correo = %s",
             (correo,)
         )
 
@@ -42,20 +48,24 @@ def registro():
 
         if usuario_existente:
             cursor.close()
+            conn.close()
+
             flash("Ese correo ya está registrado.")
             return redirect(url_for("registro"))
 
         # Registrar usuario
         cursor.execute(
             """
-            INSERT INTO usuarios(nombre, correo, password)
-            VALUES(%s,%s,%s)
+            INSERT INTO usuarios (nombre, correo, password)
+            VALUES (%s, %s, %s)
             """,
-            (nombre, correo, password_encriptada),
+            (nombre, correo, password_encriptada)
         )
 
-        mysql.connection.commit()
+        conn.commit()
+
         cursor.close()
+        conn.close()
 
         flash("Usuario registrado correctamente.")
 
@@ -63,6 +73,8 @@ def registro():
 
     return render_template("registro.html")
 
+
+# LOGIN
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -72,16 +84,22 @@ def login():
         correo = request.form["correo"]
         password = request.form["password"]
 
-        cursor = mysql.connection.cursor()
+        conn = get_db_connection()
+        cursor = conn.cursor()
 
         cursor.execute(
-            "SELECT * FROM usuarios WHERE correo=%s",
+            """
+            SELECT id, nombre, correo, password
+            FROM usuarios
+            WHERE correo = %s
+            """,
             (correo,)
         )
 
         usuario = cursor.fetchone()
 
         cursor.close()
+        conn.close()
 
         if usuario:
 
@@ -93,13 +111,15 @@ def login():
                 return redirect(url_for("dashboard"))
 
             else:
-                flash("Contraseña incorrecta")
+                flash("Contraseña incorrecta.")
 
         else:
-            flash("El usuario no existe")
+            flash("El usuario no existe.")
 
     return render_template("login.html")
 
+
+# DASHBOARD
 
 @app.route("/dashboard")
 def dashboard():
@@ -113,13 +133,16 @@ def dashboard():
     )
 
 
+# DIARIO
+
 @app.route("/diario", methods=["GET", "POST"])
 def diario():
 
     if "id" not in session:
         return redirect(url_for("login"))
 
-    cursor = mysql.connection.cursor()
+    conn = get_db_connection()
+    cursor = conn.cursor()
 
     if request.method == "POST":
 
@@ -128,13 +151,13 @@ def diario():
 
         cursor.execute(
             """
-            INSERT INTO diario(usuario_id, titulo, contenido)
-            VALUES(%s,%s,%s)
+            INSERT INTO diario (usuario_id, titulo, contenido)
+            VALUES (%s, %s, %s)
             """,
             (session["id"], titulo, contenido)
         )
 
-        mysql.connection.commit()
+        conn.commit()
 
         flash("Anotación guardada correctamente.")
 
@@ -142,7 +165,7 @@ def diario():
         """
         SELECT id, titulo, contenido, fecha
         FROM diario
-        WHERE usuario_id=%s
+        WHERE usuario_id = %s
         ORDER BY fecha DESC
         """,
         (session["id"],)
@@ -151,6 +174,7 @@ def diario():
     notas = cursor.fetchall()
 
     cursor.close()
+    conn.close()
 
     return render_template(
         "diario.html",
@@ -158,6 +182,8 @@ def diario():
         notas=notas
     )
 
+
+# MINDFULNESS
 
 @app.route("/mindfulness")
 def mindfulness():
@@ -171,6 +197,8 @@ def mindfulness():
     )
 
 
+# RESPIRACIÓN
+
 @app.route("/respiracion")
 def respiracion():
 
@@ -181,14 +209,18 @@ def respiracion():
         "respiracion.html",
         nombre=session["nombre"]
     )
-    
+
+
+# PERFIL
+
 @app.route("/perfil", methods=["GET", "POST"])
 def perfil():
 
     if "id" not in session:
         return redirect(url_for("login"))
 
-    cursor = mysql.connection.cursor()
+    conn = get_db_connection()
+    cursor = conn.cursor()
 
     if request.method == "POST":
 
@@ -196,17 +228,19 @@ def perfil():
 
         if nombre == "":
             flash("El nombre no puede estar vacío.")
+
         else:
+
             cursor.execute(
                 """
                 UPDATE usuarios
-                SET nombre=%s
-                WHERE id=%s
+                SET nombre = %s
+                WHERE id = %s
                 """,
                 (nombre, session["id"])
             )
 
-            mysql.connection.commit()
+            conn.commit()
 
             session["nombre"] = nombre
 
@@ -217,19 +251,19 @@ def perfil():
         """
         SELECT nombre, correo
         FROM usuarios
-        WHERE id=%s
+        WHERE id = %s
         """,
         (session["id"],)
     )
 
     usuario = cursor.fetchone()
 
-    # Contar las notas del usuario
+    # Contar notas
     cursor.execute(
         """
         SELECT COUNT(*)
         FROM diario
-        WHERE usuario_id=%s
+        WHERE usuario_id = %s
         """,
         (session["id"],)
     )
@@ -237,6 +271,7 @@ def perfil():
     total_notas = cursor.fetchone()[0]
 
     cursor.close()
+    conn.close()
 
     return render_template(
         "perfil.html",
@@ -244,6 +279,8 @@ def perfil():
         total_notas=total_notas
     )
 
+
+# CERRAR SESIÓN
 
 @app.route("/logout")
 def logout():
@@ -253,10 +290,15 @@ def logout():
     return redirect(url_for("inicio"))
 
 
+# ERROR 404
+
 @app.errorhandler(404)
 def pagina_no_encontrada(error):
 
     return render_template("404.html"), 404
+
+
+# EDITAR NOTA
 
 @app.route("/editar_nota/<int:id>", methods=["GET", "POST"])
 def editar_nota(id):
@@ -264,7 +306,8 @@ def editar_nota(id):
     if "id" not in session:
         return redirect(url_for("login"))
 
-    cursor = mysql.connection.cursor()
+    conn = get_db_connection()
+    cursor = conn.cursor()
 
     if request.method == "POST":
 
@@ -274,14 +317,18 @@ def editar_nota(id):
         cursor.execute(
             """
             UPDATE diario
-            SET titulo=%s, contenido=%s
-            WHERE id=%s AND usuario_id=%s
+            SET titulo = %s,
+                contenido = %s
+            WHERE id = %s
+            AND usuario_id = %s
             """,
             (titulo, contenido, id, session["id"])
         )
 
-        mysql.connection.commit()
+        conn.commit()
+
         cursor.close()
+        conn.close()
 
         flash("Anotación actualizada correctamente.")
 
@@ -291,7 +338,8 @@ def editar_nota(id):
         """
         SELECT id, titulo, contenido
         FROM diario
-        WHERE id=%s AND usuario_id=%s
+        WHERE id = %s
+        AND usuario_id = %s
         """,
         (id, session["id"])
     )
@@ -299,6 +347,7 @@ def editar_nota(id):
     nota = cursor.fetchone()
 
     cursor.close()
+    conn.close()
 
     if not nota:
         return redirect(url_for("diario"))
@@ -310,30 +359,37 @@ def editar_nota(id):
     )
 
 
+# ELIMINAR NOTA
+
 @app.route("/eliminar_nota/<int:id>")
 def eliminar_nota(id):
 
     if "id" not in session:
         return redirect(url_for("login"))
 
-    cursor = mysql.connection.cursor()
+    conn = get_db_connection()
+    cursor = conn.cursor()
 
     cursor.execute(
         """
         DELETE FROM diario
-        WHERE id=%s AND usuario_id=%s
+        WHERE id = %s
+        AND usuario_id = %s
         """,
         (id, session["id"])
     )
 
-    mysql.connection.commit()
+    conn.commit()
 
     cursor.close()
+    conn.close()
 
     flash("Anotación eliminada.")
 
     return redirect(url_for("diario"))
 
+
+# EJECUTAR APLICACIÓN
 
 if __name__ == "__main__":
     app.run(
@@ -341,5 +397,4 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
-    
     
