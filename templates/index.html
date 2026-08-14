@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | SaberSer{% endblock %}
+
+{% block contenido %}
+
+<section class="inicio">
+
+    <h2>Conócete, cuida tus emociones y fortalece tu bienestar.</h2>
+
+    <p>
+        SaberSer es una plataforma diseñada para ayudarte a comprender tus emociones,
+        desarrollar habilidades cognitivas y fortalecer tu bienestar mediante herramientas
+        prácticas e interactivas.
+    </p>
+
+    <div class="botones">
+        <a href="/login" class="btn">Iniciar sesión</a>
+        <a href="/registro" class="btn">Crear cuenta</a>
+    </div>
+
+    <br><br>
+
+    <img class="logo"
+         src="{{ url_for('static', filename='img/logo.png') }}"
+         alt="Logo SaberSer">
+
+</section>
+
+<section class="dashboard">
+
+    <div class="cards">
+
+        <a href="{{ url_for('login') }}" class="card-link">
+    <div class="card">
+        <h3>📖 Diario Personal</h3>
+        <p>Registra tus pensamientos y emociones.</p>
+    </div>
+</a>
+
+<a href="{{ url_for('login') }}" class="card-link">
+    <div class="card">
+        <h3>🌿 Mindfulness</h3>
+        <p>Encuentra momentos de calma con videos guiados.</p>
+    </div>
+</a>
+
+<a href="{{ url_for('login') }}" class="card-link">
+    <div class="card">
+        <h3>🧘 Guía de Respiración</h3>
+        <p>Reduce el estrés con ejercicios de respiración.</p>
+    </div>
+</a>
+
+    </div>
+
+</section>
+
+{% endblock %}

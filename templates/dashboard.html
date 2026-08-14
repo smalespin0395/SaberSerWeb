@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel Principal{% endblock %}
+
+{% block contenido %}
+
+<section class="dashboard">
+
+    <h2>¡Hola, {{ nombre }}! 👋</h2>
+
+    <p class="bienvenida">
+        Bienvenido a <strong>SaberSer</strong>. Selecciona una herramienta.
+    </p>
+
+    <div class="cards">
+
+        <a href="{{ url_for('diario') }}" class="card-link">
+            <div class="card">
+                <h3>📖 Diario Personal</h3>
+                <p>Registra tus pensamientos y emociones.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('mindfulness') }}" class="card-link">
+            <div class="card">
+                <h3>🌿 Mindfulness</h3>
+                <p>Accede a videos para relajarte y mejorar tu bienestar.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('respiracion') }}" class="card-link">
+            <div class="card">
+                <h3>🧘 Guía de Respiración</h3>
+                <p>Practica técnicas de respiración con videos guiados.</p>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-formulario">
+
+    <div class="tarjeta">
+
+        <h2>Iniciar sesión</h2>
+
+        <p>Bienvenido nuevamente a SaberSer.</p>
+
+        <form action="/login" method="POST">
+
+            <div class="grupo">
+
+                <label>Correo electrónico</label>
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="correo@ejemplo.com"
+                    required>
+
+            </div>
+
+            <div class="grupo">
+
+                <label>Contraseña</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="********"
+                    required>
+
+            </div>
+
+            <button class="btn" type="submit">
+
+                Iniciar sesión
+
+            </button>
+
+        </form>
+
+        <div class="enlace">
+
+            <p>¿No tienes una cuenta?</p>
+
+            <a href="/registro">
+
+                Crear cuenta
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

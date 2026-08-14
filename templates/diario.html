@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block titulo %}Diario Personal{% endblock %}
+
+{% block contenido %}
+
+<section class="contenedor-formulario">
+
+    <div class="tarjeta">
+
+        <h2>📖 Mi Diario Personal</h2>
+
+        <p>
+            Escribe tus pensamientos, emociones o experiencias del día.
+        </p>
+
+        <form method="POST">
+
+            <div class="grupo">
+                <label>Título</label>
+                <input
+                    type="text"
+                    name="titulo"
+                    placeholder="Ejemplo: Mi día de hoy"
+                    required>
+            </div>
+
+            <div class="grupo">
+                <label>Contenido</label>
+
+                <textarea
+                    name="contenido"
+                    rows="10"
+                    placeholder="Escribe aquí..."
+                    style="width:100%; padding:15px; border-radius:15px; border:2px solid #E6E6E6; resize:none;"
+                    required></textarea>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Guardar anotación
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="dashboard">
+
+{% if notas %}
+
+    {% for nota in notas %}
+
+    <div class="card">
+
+        <h3>{{ nota[1] }}</h3>
+
+        <small>{{ nota[3] }}</small>
+
+        <br><br>
+
+        <p style="white-space: pre-wrap;">
+            {{ nota[2] }}
+        </p>
+
+        <br>
+
+        <a
+            href="{{ url_for('editar_nota', id=nota[0]) }}"
+            class="btn"
+            style="margin-right:10px;">
+            ✏️ Editar
+        </a>
+
+        <a
+            href="{{ url_for('eliminar_nota', id=nota[0]) }}"
+            class="btn"
+            onclick="return confirm('¿Deseas eliminar esta anotación?');">
+            🗑️ Eliminar
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<div class="card">
+
+    <h3>📖 Aún no tienes anotaciones</h3>
+
+    <p>
+        Escribe tu primera anotación y aparecerá aquí.
+    </p>
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

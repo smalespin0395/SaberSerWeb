@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}SaberSer{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <button id="tema" class="btn-tema">🌙</button>
+
+        <div class="contenedor-header">
+
+            <a href="/">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo">
+            </a>
+
+            <h1>SaberSer</h1>
+
+        <nav>
+
+    <a href="/">Inicio</a>
+
+    {% if session.get('id') %}
+
+        <a href="/dashboard">Panel</a>
+
+        <a href="{{ url_for('perfil') }}">👤 Mi Perfil</a>
+
+        <a href="/logout">Cerrar sesión</a>
+
+    {% else %}
+
+        <a href="/login">Iniciar sesión</a>
+
+        <a href="/registro">Registrarse</a>
+
+    {% endif %}
+
+</nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        {% with mensajes = get_flashed_messages() %}
+
+        {% if mensajes %}
+
+        <div class="mensaje">
+
+            {% for mensaje in mensajes %}
+
+            <p>{{ mensaje }}</p>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        {% endwith %}
+
+        {% block contenido %}
+
+        {% endblock %}
+
+    </main>
+
+    <footer>
+
+        <p>© 2026 SaberSer | Plataforma de bienestar emocional.</p>
+
+    </footer>
+
+    <script>
+const botonTema = document.getElementById("tema");
+
+// Cargar tema guardado
+if (localStorage.getItem("tema") === "oscuro") {
+    document.body.classList.add("dark");
+    botonTema.textContent = "☀️";
+}
+
+// Cambiar tema
+botonTema.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("tema", "oscuro");
+        botonTema.textContent = "☀️";
+    } else {
+        localStorage.setItem("tema", "claro");
+        botonTema.textContent = "🌙";
+    }
+});
+</script>
+
+</body>
+
+</html>

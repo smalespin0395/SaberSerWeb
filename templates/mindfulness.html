@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mindfulness{% endblock %}
+
+{% block contenido %}
+
+<section class="contenedor-formulario">
+
+    <div class="tarjeta">
+
+        <h2>🧘 Mindfulness</h2>
+
+        <p>
+            Practica ejercicios de atención plena mediante los siguientes videos.
+        </p>
+
+        <iframe
+            width="100%"
+            height="315"
+            src="https://www.youtube.com/embed/VIDEO1"
+            title="Mindfulness"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+
+        <br><br>
+
+        <iframe
+            width="100%"
+            height="315"
+            src="https://www.youtube.com/embed/VIDEO2"
+            title="Mindfulness"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+{% endblock %}

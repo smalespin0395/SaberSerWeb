@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}404 | Página no encontrada{% endblock %}
+
+{% block contenido %}
+
+<section class="contenedor-formulario error404">
+
+    <div class="tarjeta">
+
+        <h1>404</h1>
+
+        <h2>Página no encontrada</h2>
+
+        <p>
+            Lo sentimos, la página que intentas visitar no existe
+            o ha sido movida. Puedes regresar al inicio de SaberSer
+            haciendo clic en el botón de abajo.
+        </p>
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo SaberSer">
+
+        <div class="botones">
+            <a href="/" class="btn">Volver al inicio</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

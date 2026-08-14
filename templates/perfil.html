@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mi Perfil{% endblock %}
+
+{% block contenido %}
+
+<section class="perfil-pagina">
+
+    <div class="perfil-tarjeta">
+
+        <!-- Encabezado -->
+        <div class="perfil-encabezado">
+
+            <div class="avatar">
+                👤
+            </div>
+
+            <h2>Mi Perfil</h2>
+
+            <p>Administra tu información personal</p>
+
+        </div>
+
+
+        <!-- Información principal -->
+        <div class="perfil-info">
+
+            <h3>¡Hola, {{ usuario[0] }}! 👋</h3>
+
+            <p class="perfil-descripcion">
+                Este es tu espacio personal dentro de SaberSer.
+            </p>
+
+
+            <!-- Formulario -->
+            <form method="POST">
+
+                <div class="campo-perfil">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ usuario[0] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-perfil">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        value="{{ usuario[1] }}"
+                        disabled
+                    >
+
+                    <small>
+                        El correo electrónico no se puede modificar.
+                    </small>
+
+                </div>
+
+
+                <button type="submit" class="btn-guardar-perfil">
+                    💾 Guardar cambios
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Estadística -->
+        <div class="perfil-estadistica">
+
+            <div class="estadistica-icono">
+                📖
+            </div>
+
+            <div>
+                <strong>{{ total_notas }}</strong>
+                <span>Notas en tu diario</span>
+            </div>
+
+        </div>
+
+
+        <!-- Pie -->
+        <div class="perfil-pie">
+
+            <a href="{{ url_for('dashboard') }}" class="btn-volver">
+                ← Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

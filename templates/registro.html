@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registro{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-formulario">
+
+    <div class="tarjeta">
+
+        <h2>Crear una cuenta</h2>
+
+        <p>Únete a SaberSer y comienza a cuidar tu bienestar emocional.</p>
+
+        <form action="/registro" method="POST">
+
+            <div class="grupo">
+
+                <label>Nombre completo</label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Ingresa tu nombre"
+                    required>
+
+            </div>
+
+            <div class="grupo">
+
+                <label>Correo electrónico</label>
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="correo@ejemplo.com"
+                    required>
+
+            </div>
+
+            <div class="grupo">
+
+                <label>Contraseña</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Crea una contraseña"
+                    required>
+
+            </div>
+
+            <button class="btn" type="submit">
+
+                Registrarme
+
+            </button>
+
+        </form>
+
+        <div class="enlace">
+
+            <p>¿Ya tienes una cuenta?</p>
+
+            <a href="/login">
+
+                Iniciar sesión
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar anotación{% endblock %}
+
+{% block contenido %}
+
+<section class="contenedor-formulario">
+
+<div class="tarjeta">
+
+<h2>✏️ Editar anotación</h2>
+
+<form method="POST">
+
+<div class="grupo">
+
+<label>Título</label>
+
+<input
+type="text"
+name="titulo"
+value="{{ nota[1] }}"
+required>
+
+</div>
+
+<div class="grupo">
+
+<label>Contenido</label>
+
+<textarea
+name="contenido"
+rows="10"
+style="width:100%; padding:15px; border-radius:15px; border:2px solid #E6E6E6; resize:none;"
+required>{{ nota[2] }}</textarea>
+
+</div>
+
+<button type="submit" class="btn">
+Guardar cambios
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+{% endblock %}
