@@ -212,7 +212,7 @@ def respiracion():
 
 # TÉCNICAS DE RESPIRACIÓN
 
-@app.route("/tecnicas-respiracion")
+@app.route("/tecnicas_respiracion")
 def tecnicas_respiracion():
 
     if "id" not in session:

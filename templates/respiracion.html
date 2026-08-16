@@ -1,30 +1,18 @@
 {% extends "base.html" %}
 
-{% block titulo %}Respiración Guiada | SaberSer{% endblock %}
+{% block titulo %}Guía de Respiración | SaberSer{% endblock %}
 
 {% block contenido %}
 
-<section class="inicio">
-
-    <h2>🧘 Respiración Guiada</h2>
-
-    <p>
-        Reduce el estrés y encuentra un momento de calma mediante
-        ejercicios sencillos de respiración.
-    </p>
-
-</section>
-
-
 <section class="dashboard">
 
-    <div class="card">
+    <div class="tarjeta-tecnicas">
 
-        <h3>🧘 Ejercicios de Respiración</h3>
+        <h3>🧘 Guía de Respiración</h3>
 
         <p>
-            Puedes utilizar estos videos para realizar ejercicios
-            guiados de respiración y relajación.
+            Practica ejercicios de respiración guiada para ayudarte a
+            relajarte y reducir la tensión.
         </p>
 
         <div class="video-container">
@@ -40,15 +28,6 @@
         </div>
 
     </div>
-
-
-    <a
-        href="{{ url_for('inicio') }}"
-        class="btn"
-        style="text-decoration: none;"
-    >
-        ← Volver al inicio
-    </a>
 
 </section>
 
