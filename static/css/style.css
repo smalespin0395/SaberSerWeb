@@ -1022,7 +1022,9 @@ body.dark .perfil-pie a {
 .subtitulo-tecnicas {
     width: fit-content;
     margin: 40px auto 22px;
-    padding: 11px 25px;
+    padding: 12px 25px;
+
+    text-align: center;
 
     color: #6C63FF;
     font-size: 21px;
@@ -1030,14 +1032,14 @@ body.dark .perfil-pie a {
 
     background: linear-gradient(
         135deg,
-        rgba(108,99,255,0.10),
-        rgba(139,92,246,0.06)
+        rgba(108, 99, 255, 0.10),
+        rgba(139, 92, 246, 0.06)
     );
 
-    border: 1px solid rgba(108,99,255,0.10);
+    border: 1px solid rgba(108, 99, 255, 0.12);
     border-radius: 50px;
 
-    box-shadow: 0 5px 15px rgba(108,99,255,0.07);
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.07);
 }
 
 
@@ -1046,19 +1048,23 @@ body.dark .perfil-pie a {
 =========================== */
 
 .tecnica {
-    max-width: 850px;
+    max-width: 820px;
     margin: 0 auto 18px;
-    padding: 22px 28px;
+    padding: 22px 30px;
 
     text-align: center;
 
-    background: rgba(255,255,255,0.82);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95),
+        rgba(248, 247, 255, 0.95)
+    );
 
-    border: 1px solid rgba(122,90,248,0.10);
-    border-radius: 22px;
+    border: 1px solid rgba(108, 99, 255, 0.10);
+    border-radius: 20px;
 
     box-shadow:
-        0 6px 18px rgba(108,99,255,0.07);
+        0 5px 18px rgba(108, 99, 255, 0.07);
 
     transition:
         transform 0.25s ease,
@@ -1072,10 +1078,10 @@ body.dark .perfil-pie a {
 .tecnica:hover {
     transform: translateY(-4px);
 
-    background: rgba(255,255,255,0.95);
+    background: rgba(255, 255, 255, 0.98);
 
     box-shadow:
-        0 12px 28px rgba(108,99,255,0.13);
+        0 10px 25px rgba(108, 99, 255, 0.14);
 }
 
 
@@ -1096,7 +1102,7 @@ body.dark .perfil-pie a {
 .tecnica p {
     color: #666;
 
-    line-height: 1.75;
+    line-height: 1.7;
 
     margin: 0;
 
