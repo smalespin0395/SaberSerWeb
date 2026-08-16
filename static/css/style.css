@@ -958,72 +958,150 @@ body.dark .perfil-pie a {
 
 .tarjeta-tecnicas {
     width: 90%;
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 35px;
-    text-align: left;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 28px;
-    box-shadow: 0 12px 35px rgba(108, 99, 255, 0.12);
-    backdrop-filter: blur(10px);
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 40px 45px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.92),
+        rgba(245,243,255,0.88)
+    );
+
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 30px;
+
+    box-shadow:
+        0 15px 40px rgba(108, 99, 255, 0.12),
+        0 4px 12px rgba(108, 99, 255, 0.06);
+
+    backdrop-filter: blur(12px);
 }
+
+
+/* ===========================
+   TÍTULO PRINCIPAL
+=========================== */
 
 .tarjeta-tecnicas > h3 {
     text-align: center;
-    font-size: 30px;
-    margin-bottom: 12px;
-    color: #6C63FF;
+    font-size: 32px;
+    margin: 0 0 12px;
+
+    background: linear-gradient(
+        90deg,
+        #6C63FF,
+        #8B5CF6,
+        #4F9CF9
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
+
+
+/* Texto introductorio */
 
 .tarjeta-tecnicas > p {
     text-align: center;
-    max-width: 800px;
-    margin: 0 auto 35px;
+    max-width: 750px;
+    margin: 0 auto 38px;
+
     color: #666;
-    line-height: 1.7;
+    line-height: 1.8;
+    font-size: 16px;
 }
 
-/* Títulos de cada sección */
+
+/* ===========================
+   TÍTULOS DE CADA SECCIÓN
+=========================== */
 
 .subtitulo-tecnicas {
-    color: #7A5AF8;
-    font-size: 22px;
-    margin: 35px 0 18px;
-    padding: 12px 18px;
-    border-radius: 15px;
-    background: rgba(122, 90, 248, 0.08);
-    border-left: 5px solid #7A5AF8;
+    width: fit-content;
+    margin: 40px auto 22px;
+    padding: 11px 25px;
+
+    color: #6C63FF;
+    font-size: 21px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        rgba(108,99,255,0.10),
+        rgba(139,92,246,0.06)
+    );
+
+    border: 1px solid rgba(108,99,255,0.10);
+    border-radius: 50px;
+
+    box-shadow: 0 5px 15px rgba(108,99,255,0.07);
 }
 
-/* Cada técnica */
+
+/* ===========================
+   CADA TÉCNICA
+=========================== */
 
 .tecnica {
-    background: rgba(255, 255, 255, 0.75);
-    padding: 20px 22px;
-    border-radius: 18px;
-    margin-bottom: 15px;
-    border: 1px solid rgba(122, 90, 248, 0.12);
-    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    max-width: 850px;
+    margin: 0 auto 18px;
+    padding: 22px 28px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.82);
+
+    border: 1px solid rgba(122,90,248,0.10);
+    border-radius: 22px;
+
+    box-shadow:
+        0 6px 18px rgba(108,99,255,0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
+
+/* Efecto al pasar el mouse */
+
 .tecnica:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.12);
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,0.95);
+
+    box-shadow:
+        0 12px 28px rgba(108,99,255,0.13);
 }
+
+
+/* Título de la técnica */
 
 .tecnica h4 {
     color: #6C63FF;
-    margin: 0 0 8px;
-    font-size: 18px;
+
+    margin: 0 0 10px;
+
+    font-size: 19px;
+    font-weight: 700;
 }
+
+
+/* Descripción */
 
 .tecnica p {
     color: #666;
-    line-height: 1.7;
+
+    line-height: 1.75;
+
     margin: 0;
+
+    font-size: 15.5px;
 }
+
 
 /* ===========================
    VIDEOS DE YOUTUBE
@@ -1031,25 +1109,57 @@ body.dark .perfil-pie a {
 
 .video-container {
     position: relative;
-    width: 100%;
-    padding-bottom: 56.25%;
+
+    width: 90%;
+    max-width: 850px;
+
+    padding-bottom: 50%;
     height: 0;
+
     overflow: hidden;
-    border-radius: 18px;
-    margin-top: 20px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.12);
+
+    margin: 25px auto 30px;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 30px rgba(108,99,255,0.14);
+
+    border: 3px solid rgba(255,255,255,0.9);
 }
+
 
 .video-container iframe {
     position: absolute;
+
     top: 0;
     left: 0;
+
     width: 100%;
     height: 100%;
+
     border: none;
-    border-radius: 18px;
+
+    border-radius: 19px;
 }
+
+
+/* ===========================
+   DETALLE DECORATIVO
+=========================== */
+
+.tarjeta-tecnicas::before {
+    content: "🌿";
+
+    display: block;
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+
+    opacity: 0.8;
+}
+
 
 /* ===========================
    ADAPTACIÓN PARA CELULAR
@@ -1059,24 +1169,47 @@ body.dark .perfil-pie a {
 
     .tarjeta-tecnicas {
         width: 90%;
-        padding: 22px;
-        border-radius: 22px;
+        padding: 28px 18px;
+        margin: 30px auto;
+        border-radius: 24px;
     }
 
     .tarjeta-tecnicas > h3 {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    .tarjeta-tecnicas > p {
+        font-size: 15px;
+        margin-bottom: 28px;
     }
 
     .subtitulo-tecnicas {
-        font-size: 19px;
+        font-size: 18px;
+        padding: 9px 18px;
+        margin-top: 30px;
     }
 
     .tecnica {
-        padding: 16px;
+        padding: 18px 16px;
+        border-radius: 18px;
+    }
+
+    .tecnica h4 {
+        font-size: 17px;
+    }
+
+    .tecnica p {
+        font-size: 14.5px;
     }
 
     .video-container {
+        width: 100%;
+        border-radius: 17px;
+    }
+
+    .video-container iframe {
         border-radius: 14px;
     }
 }
+
 }
