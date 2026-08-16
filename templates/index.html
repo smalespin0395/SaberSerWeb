@@ -1,120 +1,121 @@
 {% extends "base.html" %}
 
-{% block titulo %}Inicio | SaberSer{% endblock %}
+{% block title %}Inicio | SaberSer{% endblock %}
 
-{% block contenido %}
+{% block content %}
 
-<section class="inicio">
-
-    <h2>Conócete, cuida tus emociones y fortalece tu bienestar.</h2>
-
+<section class="hero">
+    <h1>Conócete, cuida tus emociones y fortalece tu bienestar.</h1>
     <p>
-        SaberSer es una plataforma diseñada para ayudarte a comprender tus emociones,
-        desarrollar habilidades cognitivas y fortalecer tu bienestar mediante herramientas
-        prácticas e interactivas.
+        Explora herramientas sencillas para cuidar tu bienestar emocional.
     </p>
-
-    <div class="botones">
-        <a href="/login" class="btn">Iniciar sesión</a>
-        <a href="/registro" class="btn">Crear cuenta</a>
-    </div>
-
-    <br><br>
-
-    <img
-        class="logo"
-        src="{{ url_for('static', filename='img/logo.png') }}"
-        alt="Logo SaberSer"
-    >
-
 </section>
 
+<section class="cards-section">
+    <div class="cards-container">
 
-<section class="dashboard">
+        <a href="/diario" class="info-card">
+            <div class="card-icon">📖</div>
+            <h2>Diario Emocional</h2>
+        </a>
 
+        <a href="/mindfulness" class="info-card">
+            <div class="card-icon">🌿</div>
+            <h2>Mindfulness</h2>
+        </a>
 
-    <!-- DIARIO EMOCIONAL -->
+        <a href="/respiracion" class="info-card">
+            <div class="card-icon">🧘</div>
+            <h2>Respiración Guiada</h2>
+        </a>
 
-    <div class="card">
-
-        <h3>📖 Diario Emocional</h3>
-
-        <p>
-            Registra tus emociones y reflexiona sobre tu día a día.
-        </p>
+        <a href="/tecnicas_respiracion" class="info-card">
+            <div class="card-icon">🌬️</div>
+            <h2>Técnicas de Respiración</h2>
+        </a>
 
     </div>
-
-
-
-    <!-- MINDFULNESS -->
-
-    <a
-        href="{{ url_for('mindfulness') }}"
-        class="card"
-        style="text-decoration: none; color: inherit;"
-    >
-
-        <h3>🌿 Mindfulness</h3>
-
-        <p>
-            Encuentra momentos de calma con ejercicios guiados
-            de atención plena.
-        </p>
-
-        <p>
-            <strong>👉 Toca la tarjeta para ver los ejercicios.</strong>
-        </p>
-
-    </a>
-
-
-
-    <!-- RESPIRACIÓN GUIADA -->
-
-    <a
-        href="{{ url_for('respiracion') }}"
-        class="card"
-        style="text-decoration: none; color: inherit;"
-    >
-
-        <h3>🧘 Respiración Guiada</h3>
-
-        <p>
-            Reduce el estrés y encuentra un momento de calma
-            mediante ejercicios sencillos de respiración.
-        </p>
-
-        <p>
-            <strong>👉 Toca la tarjeta para ver los videos.</strong>
-        </p>
-
-    </a>
-
-
-
-    <!-- TÉCNICAS DE RESPIRACIÓN -->
-
-    <a
-        href="{{ url_for('tecnicas_respiracion') }}"
-        class="card"
-        style="text-decoration: none; color: inherit;"
-    >
-
-        <h3>🌬️ Técnicas de Respiración</h3>
-
-        <p>
-            Prueba diferentes técnicas para ayudarte a recuperar
-            la calma, concentrarte y conectar con el momento presente.
-        </p>
-
-        <p>
-            <strong>👉 Toca la tarjeta para conocer las técnicas.</strong>
-        </p>
-
-    </a>
-
-
 </section>
+
+<style>
+    .hero {
+        text-align: center;
+        padding: 50px 20px 35px;
+    }
+
+    .hero h1 {
+        color: #5b8fd1;
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        color: #666;
+        font-size: 17px;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+    .cards-section {
+        padding: 20px 30px 60px;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .info-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        text-align: center;
+        padding: 35px 20px;
+        min-height: 190px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 8px 25px rgba(120, 150, 180, 0.15);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-sizing: border-box;
+    }
+
+    .info-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(120, 150, 180, 0.25);
+    }
+
+    .card-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    .info-card h2 {
+        color: #7185d5;
+        margin: 0;
+        font-size: 21px;
+    }
+
+    @media (max-width: 1000px) {
+        .cards-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .cards-container {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 26px;
+        }
+    }
+</style>
 
 {% endblock %}
