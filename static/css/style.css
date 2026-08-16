@@ -1219,4 +1219,101 @@ body.dark .perfil-pie a {
     }
 }
 
+/* ==================================================
+   DISEÑO INTERNO 
+================================================== */
+
+@media (min-width: 701px) {
+
+    .tarjeta-tecnicas .subtitulo-tecnicas {
+        display: block !important;
+        width: fit-content !important;
+        margin: 40px auto 22px !important;
+        padding: 12px 25px !important;
+
+        text-align: center !important;
+
+        color: #6C63FF !important;
+        font-size: 21px !important;
+        font-weight: 700 !important;
+
+        background: linear-gradient(
+            135deg,
+            rgba(108, 99, 255, 0.10),
+            rgba(139, 92, 246, 0.06)
+        ) !important;
+
+        border: 1px solid rgba(108, 99, 255, 0.12) !important;
+        border-radius: 50px !important;
+
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.07) !important;
+    }
+
+
+    .tarjeta-tecnicas .tecnica {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 820px !important;
+
+        margin: 0 auto 18px !important;
+        padding: 22px 30px !important;
+
+        box-sizing: border-box !important;
+
+        text-align: center !important;
+
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(248, 247, 255, 0.95)
+        ) !important;
+
+        border: 1px solid rgba(108, 99, 255, 0.10) !important;
+        border-radius: 20px !important;
+
+        box-shadow:
+            0 5px 18px rgba(108, 99, 255, 0.07) !important;
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease !important;
+    }
+
+
+    .tarjeta-tecnicas .tecnica:hover {
+        transform: translateY(-4px) !important;
+
+        background: rgba(255, 255, 255, 0.98) !important;
+
+        box-shadow:
+            0 10px 25px rgba(108, 99, 255, 0.14) !important;
+    }
+
+
+    .tarjeta-tecnicas .tecnica h4 {
+        color: #6C63FF !important;
+
+        margin: 0 0 10px !important;
+
+        font-size: 19px !important;
+        font-weight: 700 !important;
+
+        text-align: center !important;
+    }
+
+
+    .tarjeta-tecnicas .tecnica p {
+        color: #666 !important;
+
+        line-height: 1.7 !important;
+
+        margin: 0 !important;
+
+        font-size: 15.5px !important;
+
+        text-align: center !important;
+    }
+}
+
 }
