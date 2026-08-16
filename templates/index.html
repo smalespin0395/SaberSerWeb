@@ -21,36 +21,372 @@
 
     <br><br>
 
-    <img class="logo"
-         src="{{ url_for('static', filename='img/logo.png') }}"
-         alt="Logo SaberSer">
+    <img
+        class="logo"
+        src="{{ url_for('static', filename='img/logo.png') }}"
+        alt="Logo SaberSer"
+    >
 
 </section>
 
+
 <section class="dashboard">
 
-    <div class="cards">
+    <!-- DIARIO EMOCIONAL -->
 
-        <a href="{{ url_for('login') }}" class="card-link">
     <div class="card">
-        <h3>📖 Diario Personal</h3>
-        <p>Registra tus pensamientos y emociones.</p>
+
+        <h3>📖 Diario Emocional</h3>
+
+        <p>
+            Registra tus emociones y reflexiona sobre tu día a día.
+        </p>
+
     </div>
-</a>
 
-<a href="{{ url_for('login') }}" class="card-link">
+
+    <!-- MINDFULNESS -->
+
     <div class="card">
+
         <h3>🌿 Mindfulness</h3>
-        <p>Encuentra momentos de calma con videos guiados.</p>
-    </div>
-</a>
 
-<a href="{{ url_for('login') }}" class="card-link">
-    <div class="card">
-        <h3>🧘 Guía de Respiración</h3>
-        <p>Reduce el estrés con ejercicios de respiración.</p>
+        <p>
+            Encuentra momentos de calma con ejercicios guiados de atención plena.
+        </p>
+
+        <div class="video-container">
+
+            <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLP7alSJt3EEY"
+                title="Playlist de Mindfulness"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
     </div>
-</a>
+
+
+    <!-- RESPIRACIÓN GUIADA -->
+
+    <div class="card">
+
+        <h3>🧘 Respiración Guiada</h3>
+
+        <p>
+            Reduce el estrés y encuentra un momento de calma mediante
+            ejercicios sencillos de respiración.
+        </p>
+
+        <div class="video-container">
+
+            <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLOqgZw-urE4s"
+                title="Playlist de Técnicas de Respiración"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+
+    <!-- TÉCNICAS DE RESPIRACIÓN -->
+
+    <div class="card tarjeta-tecnicas">
+
+        <h3>🌬️ Técnicas de Respiración</h3>
+
+        <p>
+            Prueba diferentes técnicas para ayudarte a recuperar la calma,
+            concentrarte y conectar con el momento presente.
+        </p>
+
+
+        <!-- RESPIRACIÓN -->
+
+        <h4 class="subtitulo-tecnicas">
+            🌬️ Técnicas de Respiración
+        </h4>
+
+
+        <div class="tecnica">
+
+            <h4>🌬️ Respiración en caja</h4>
+
+            <p>
+                Inhala en 4 segundos, retén el aire 4 segundos,
+                exhala en 4 segundos y mantén el aire fuera 4 segundos.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🫁 Respiración abdominal</h4>
+
+            <p>
+                Pon una mano en el abdomen e ínflalo al inspirar,
+                asegurando una exhalación más larga que la inhalación.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>💨 El suspiro fisiológico</h4>
+
+            <p>
+                Realiza dos inhalaciones rápidas y seguidas por la nariz,
+                seguidas de una exhalación larga y completa por la boca.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🌙 Respiración 4-7-8</h4>
+
+            <p>
+                Inhala durante 4 segundos, retén el aire por 7 segundos
+                y exhala suavemente por la boca durante 8 segundos.
+            </p>
+
+        </div>
+
+
+        <!-- ANCLAJE SENSORIAL -->
+
+        <h4 class="subtitulo-tecnicas">
+            🌿 Anclaje Sensorial
+        </h4>
+
+
+        <div class="tecnica">
+
+            <h4>👀 Técnica 5-4-3-2-1</h4>
+
+            <p>
+                Nombra en voz alta 5 cosas que ves, 4 que puedes tocar,
+                3 que oyes, 2 que hueles y 1 que puedes saborear.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🧊 Shock térmico controlado</h4>
+
+            <p>
+                Sostén un hielo en la mano, mójate la cara con agua fría
+                o toma un vaso de agua fría para redirigir tu atención.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🔎 Descripción objetiva</h4>
+
+            <p>
+                Elige un objeto cercano y descríbelo mentalmente con mucho
+                detalle: color, textura, forma e imperfecciones.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🦶 Cruzar los dedos de los pies</h4>
+
+            <p>
+                Concéntrate en mover o apretar los dedos de los pies
+                de forma alterna para activar la propiocepción.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🤗 Presión profunda</h4>
+
+            <p>
+                Envuélvete en una manta pesada o abraza fuertemente
+                un cojín para enviar señales de seguridad a tu cuerpo.
+            </p>
+
+        </div>
+
+
+        <!-- TÉCNICAS CORPORALES -->
+
+        <h4 class="subtitulo-tecnicas">
+            🧘 Técnicas Corporales y de Movimiento
+        </h4>
+
+
+        <div class="tecnica">
+
+            <h4>🦋 Abrazo de la mariposa</h4>
+
+            <p>
+                Cruza tus manos sobre el pecho y da pequeños golpecitos
+                alternados en tus hombros a un ritmo constante.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>💪 Relajación muscular progresiva</h4>
+
+            <p>
+                Tensa un grupo muscular, como los puños o los hombros,
+                durante 5 segundos y luego suéltalo para notar la diferencia.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🫨 Sacudida corporal</h4>
+
+            <p>
+                Sacude los brazos, las manos y las piernas de forma
+                vigorosa durante 30 segundos para liberar tensión.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>🧍 Cambio de postura</h4>
+
+            <p>
+                Si estás sentado, levántate. Si estás encorvado,
+                estira la columna y abre el pecho para modificar
+                tu postura.
+            </p>
+
+        </div>
+
+
+        <!-- ESTRATEGIAS COGNITIVAS -->
+
+        <h4 class="subtitulo-tecnicas">
+            🧠 Estrategias Cognitivas Rápidas
+        </h4>
+
+
+        <div class="tecnica">
+
+            <h4>🛑 Detención del pensamiento</h4>
+
+            <p>
+                Di la palabra "¡STOP!" o "¡BASTA!" en voz alta
+                o mentalmente para interrumpir un bucle de pensamientos
+                catastróficos.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>💭 Etiquetado emocional</h4>
+
+            <p>
+                Nombra la emoción exacta en tercera persona.
+                Por ejemplo: "Estoy experimentando ira"
+                en lugar de "Soy ira".
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>📅 La regla de los 5 años</h4>
+
+            <p>
+                Pregúntate honestamente si este problema en específico
+                importará o tendrá relevancia dentro de 5 años.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>💗 Autoinstrucciones compasivas</h4>
+
+            <p>
+                Repítete una frase corta de apoyo como:
+                "Esto también pasará", "Estoy a salvo en este momento"
+                o "Puedo sostener este malestar".
+            </p>
+
+        </div>
+
+
+        <!-- ACCIONES CONDUCTUALES -->
+
+        <h4 class="subtitulo-tecnicas">
+            🚨 Acciones Conductuales de Emergencia
+        </h4>
+
+
+        <div class="tecnica">
+
+            <h4>🚪 Distancia física temporal</h4>
+
+            <p>
+                Sal de la habitación o del entorno donde se generó
+                el conflicto para cortar el estímulo estresor inmediato.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>📝 Escritura de descarga</h4>
+
+            <p>
+                Escribe sin filtros todo lo que sientes en un papel
+                y luego destrúyelo; esto ayuda a exteriorizar
+                la carga mental.
+            </p>
+
+        </div>
+
+
+        <div class="tecnica">
+
+            <h4>⏱️ Pausa de los 90 segundos</h4>
+
+            <p>
+                Espera un minuto y medio sin responder ni actuar,
+                permitiendo que la oleada química inicial de la emoción
+                empiece a descender de forma natural.
+            </p>
+
+        </div>
 
     </div>
 
