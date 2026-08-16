@@ -1,40 +1,54 @@
 {% extends "base.html" %}
 
-{% block titulo %}Guía de Respiración{% endblock %}
+{% block titulo %}Respiración Guiada | SaberSer{% endblock %}
 
 {% block contenido %}
 
-<section class="contenedor-formulario">
+<section class="inicio">
 
-    <div class="tarjeta">
+    <h2>🧘 Respiración Guiada</h2>
 
-        <h2>🧘 Guía de Respiración</h2>
+    <p>
+        Reduce el estrés y encuentra un momento de calma mediante
+        ejercicios sencillos de respiración.
+    </p>
+
+</section>
+
+
+<section class="dashboard">
+
+    <div class="card">
+
+        <h3>🧘 Ejercicios de Respiración</h3>
 
         <p>
-            Sigue estos ejercicios guiados para relajarte y controlar tu respiración.
+            Puedes utilizar estos videos para realizar ejercicios
+            guiados de respiración y relajación.
         </p>
 
-        <iframe
-            width="100%"
-            height="315"
-            src="https://www.youtube.com/embed/VIDEO1"
-            title="Respiración"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
+        <div class="video-container">
 
-        <br><br>
+            <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLOqgZw-urE4s"
+                title="Playlist de Respiración Guiada"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
 
-        <iframe
-            width="100%"
-            height="315"
-            src="https://www.youtube.com/embed/VIDEO2"
-            title="Respiración"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
+        </div>
 
     </div>
+
+
+    <a
+        href="{{ url_for('inicio') }}"
+        class="btn"
+        style="text-decoration: none;"
+    >
+        ← Volver al inicio
+    </a>
 
 </section>
 

@@ -210,6 +210,18 @@ def respiracion():
         nombre=session["nombre"]
     )
 
+# TÉCNICAS DE RESPIRACIÓN
+
+@app.route("/tecnicas-respiracion")
+def tecnicas_respiracion():
+
+    if "id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "tecnicas_respiracion.html",
+        nombre=session["nombre"]
+    )
 
 # PERFIL
 
